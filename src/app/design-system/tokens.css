@@ -1,0 +1,66 @@
+/**
+ * Scoped token overrides for the /design-system style guide.
+ *
+ * These are NOT written into src/app/globals.css on purpose: the app-wide
+ * tokens still drive every existing page (704 `rounded-*` usages across the
+ * app), and this route is meant to preview a design-system revision without
+ * changing how anything already shipped looks. New screens/dashboards
+ * should adopt these token values directly (see /design-system.md).
+ *
+ * Everything here inherits from globals.css and only overrides:
+ *   1. radius -> 0 (fully square corners, project-wide rule)
+ *   2. secondary -> remapped to the existing neutral/gray tokens
+ *      (no separate accent color, only primary + neutrals)
+ *   3. primary-foreground -> near-white in both themes (the base repo sets
+ *      it to a near-black in dark mode, which is a contrast bug against the
+ *      rgb(0,42,200) primary; corrected here)
+ *   4. status colors for badges/alerts (success, warning, info) added as a
+ *      semantic layer, distinct from "accent" branding colors
+ *
+ * Scoped to `body.ds-scope` rather than a wrapper <div> on purpose: Radix
+ * portals (Dialog/Sheet/Select/Popover/Tooltip) render their content as a
+ * direct child of <body>, escaping any div-level scope. The page toggles
+ * `ds-scope` (and `dark`, reusing the app's real `.dark` selector from
+ * globals.css) on <body> for as long as it's mounted, so overlays inherit
+ * the same tokens as the rest of the page.
+ */
+
+body.ds-scope {
+  /* 1. Square corners everywhere */
+  --radius: 0rem;
+  --radius-xs: 0rem;
+  --radius-sm: 0rem;
+  --radius-md: 0rem;
+  --radius-lg: 0rem;
+  --radius-xl: 0rem;
+  --radius-2xl: 0rem;
+  --radius-3xl: 0rem;
+
+  /* 2. No accent/secondary color: secondary = neutral gray */
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+
+  /* 3. Contrast fix: white text on the primary blue in both themes */
+  --primary-foreground: oklch(0.985 0 0);
+
+  /* 4. Semantic status colors (badges/alerts only, not brand accents) */
+  --success: oklch(0.6 0.16 145);
+  --success-foreground: oklch(0.985 0 0);
+  --warning: oklch(0.75 0.17 70);
+  --warning-foreground: oklch(0.205 0 0);
+  --info: var(--primary);
+  --info-foreground: var(--primary-foreground);
+}
+
+body.ds-scope.dark {
+  --secondary: var(--muted);
+  --secondary-foreground: var(--foreground);
+  --primary-foreground: oklch(0.985 0 0);
+
+  --success: oklch(0.72 0.17 145);
+  --success-foreground: oklch(0.145 0 0);
+  --warning: oklch(0.82 0.16 80);
+  --warning-foreground: oklch(0.145 0 0);
+  --info: var(--primary);
+  --info-foreground: var(--primary-foreground);
+}
